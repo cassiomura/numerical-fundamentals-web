@@ -32,6 +32,7 @@
 "use strict";
 (() => {
   const BUILD = document.body.dataset.build || "";
+  const LANGUAGES = { pt_BR: "pt-BR", en: "en", es: "es" };   // the site's languages in the order of their buttons (the course's own first): the tag of each
   const STORE = "numerical-fundamentals";           // localStorage: the bridge's `persist` (the language)
   const VISITS = "numerical-fundamentals-visits";   // localStorage: the page's own, {visited: [labels], last: label}
   const BUSY_AFTER = 400;                           // milliseconds a request may take before the bar says it computes
@@ -279,7 +280,7 @@
     NF.texts = view.texts || {};
     NF.geometry = view.geometry || {};
     if (!local && view.persist && typeof view.persist === "object") save(view.persist);
-    document.documentElement.lang = view.language === "pt_BR" ? "pt-BR" : "en";
+    document.documentElement.lang = LANGUAGES[view.language] || "en";
   }
 
   let linkedOnce = false, revealed = false;
@@ -519,7 +520,7 @@
   // ---------------------------------------------------------------- the bar
   // 48 px: the application's mark and name (the cover), the six chapters as pills in a chapter (each its number and
   // short name, a small square marking the visited ones, the current one tinted with its whole title), the busy note,
-  // the language, a group of two options (PT | EN), and About, which opens the cover's own sheet. The names the row holds are measured (fitBar). The cover has no
+  // the language, a group of three options (PT | EN | ES), and About, which opens the cover's own sheet. The names the row holds are measured (fitBar). The cover has no
   // bar (cover.js: its name takes the bar's place). A phone's chapter has a row of its own (phoneChapterBar).
   let barSignature = "";
   function drawBar(view, refit) {
@@ -611,13 +612,14 @@
     bar.classList.add("on-chapter");
   }
 
-  function languageGroup(language) {                                 // PT | EN: a radiogroup (NF.rove gives its keys)
-    const options = [...language.options].sort((a, b) => (b.code === "pt_BR") - (a.code === "pt_BR"));   // the course's own first
+  function languageGroup(language) {                                 // PT | EN | ES: a radiogroup (NF.rove gives its keys)
+    const order = Object.keys(LANGUAGES);
+    const options = [...language.options].sort((a, b) => order.indexOf(a.code) - order.indexOf(b.code));
     const group = el("div", { class: "languages", role: "radiogroup", "aria-label": language.label },
                      options.map((option) => el("button", {
                        class: "language-option", type: "button", role: "radio", dataset: { part: "language-" + option.code },
                        "aria-checked": option.code === language.current ? "true" : "false", "aria-label": option.name,
-                       lang: option.code === "pt_BR" ? "pt-BR" : "en",
+                       lang: LANGUAGES[option.code],
                        on: { click: () => { if (option.code !== language.current) setLanguage(option.code); } } },
                      shortCode(option.code))));
     rove(group);
@@ -888,8 +890,9 @@
 
   function firstLanguage() {                                         // the language kept, else the browser's (as boot does)
     const kept = load().language;
-    if (kept === "en" || kept === "pt_BR") return kept;
-    return String(navigator.language || "").toLowerCase().startsWith("pt") ? "pt_BR" : "en";
+    if (Object.keys(LANGUAGES).includes(kept)) return kept;
+    const spoken = String(navigator.language || "").toLowerCase().split(/[-_]/)[0];
+    return { pt: "pt_BR", es: "es" }[spoken] || "en";
   }
 
   // The worker says where each stage of the start begins (fraction), where the next one begins (next) and how long it
@@ -1033,7 +1036,7 @@
 
   startAddress();
   localLanguage = firstLanguage();
-  document.documentElement.lang = localLanguage === "pt_BR" ? "pt-BR" : "en";
+  document.documentElement.lang = LANGUAGES[localLanguage];
   setTimeout(() => byId("loading").classList.remove("waiting"), WAIT_CARD);
   Promise.all([data("texts.json"), data("cover.json"), scripts]).then(([texts, covers]) => {
     bootTexts = texts && typeof texts === "object" ? texts : {};

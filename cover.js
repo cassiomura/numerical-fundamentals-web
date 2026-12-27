@@ -4,8 +4,8 @@
  *
  * The site's name and one sentence; at the right the languages (NF.languages) and About (the sheet of the author, the
  * book and the version); then six panels, one per chapter, and the author's rights. The cover has no bar: the name takes
- * its place. A panel holds its number, its chapter's name and a drawing computed in the page (drawings.js), and opens the
- * chapter: three columns, two under 1200 px, on a phone one column of rows with the drawing at the right.
+ * its place; over it a link goes back to the portal of the courses. A panel holds its number, its chapter's name and a
+ * drawing computed in the page (drawings.js), and opens the chapter: three columns, two under 1200 px, on a phone one column of rows with the drawing at the right.
  *
  * One panel is the next step and has the filled arrow: the first on a first visit, then the chapter left last ("Where
  * you left off"). The other chapters visited have a check. Nothing is ever locked, and a first visit speaks of no progress.
@@ -39,11 +39,14 @@
     const first = el("span", { class: "cover-name-first" });
     const rest = el("span", { class: "cover-name-rest" });
     const title = el("h1", { class: "cover-name" }, first, " ", rest);
+    const portalText = el("span", { class: "cover-portal-text" });
+    const portal = el("a", { class: "cover-portal" }, NF.icon("arrow"), portalText);     // the same tab: Back returns here
     const purpose = el("p", { class: "cover-purpose" });
     const languages = el("div", { class: "cover-languages" });
     const aboutLink = el("button", { class: "cover-about", type: "button", "aria-haspopup": "dialog", "aria-expanded": "false",
                                      on: { click: () => present(aboutLink) } }, NF.icon("about"));
-    const head = el("header", { class: "cover-head" }, title, el("div", { class: "cover-tools" }, languages, aboutLink), purpose);
+    const tools = el("div", { class: "cover-tools" }, languages, aboutLink);
+    const head = el("header", { class: "cover-head" }, portal, title, tools, purpose);
     const list = el("ol", { class: "panels" });
     list.addEventListener("pointermove", hold);
     list.addEventListener("pointerleave", release);
@@ -52,7 +55,16 @@
     const scroll = el("div", { class: "cover-scroll" },
                       el("div", { class: "cover-body" }, head, chapters, el("footer", { class: "cover-foot" }, rights)));
     root.replaceChildren(scroll);
-    parts = { first, rest, purpose, languages, aboutLink, list, chapters, rights };
+    parts = { first, rest, purpose, portal, portalText, head, tools, languages, aboutLink, list, chapters, rights };
+  }
+
+  // A phone's row holds the portal's name whole or not at all: then its arrow alone, named by its aria-label.
+  const PORTAL_GAP = 16;                             // px between the name and the languages, at least
+  function fitPortal() {
+    if (!shown) return;
+    parts.portal.classList.remove("bare");
+    const room = parts.head.clientWidth - parts.tools.offsetWidth - PORTAL_GAP;
+    parts.portal.classList.toggle("bare", NF.phone() && parts.portal.offsetWidth > room);
   }
 
   function buildPanels(views) {
@@ -82,6 +94,9 @@
     parts.rest.textContent = rest.join(" ");
     parts.purpose.textContent = cover.purpose;
     parts.rights.textContent = cover.rights;
+    parts.portalText.textContent = cover.portal.text;
+    parts.portal.setAttribute("aria-label", cover.portal.label);
+    parts.portal.setAttribute("href", cover.portal.url);
     parts.chapters.setAttribute("aria-label", cover.chapters_label);
     parts.aboutLink.setAttribute("aria-label", view.bar.about.label);
     NF.tip(parts.aboutLink, view.bar.about.tip);
@@ -194,7 +209,7 @@
     a.link.setAttribute("href", about.author_url);
     a.literatureLabel.textContent = about.literature_label;
     a.bookTitle.textContent = about.book_title;
-    a.bookTitle.setAttribute("lang", "pt-BR");                     // the book's title is Portuguese in both languages
+    a.bookTitle.setAttribute("lang", "pt-BR");                     // the book's title is Portuguese in every language
     a.bookAuthors.textContent = about.book_authors;
     a.bookEdition.textContent = about.book_edition;
     a.bookNote.textContent = about.book_note;
@@ -288,6 +303,7 @@
       signature = said;
       fill(view);
     }
+    fitPortal();
     const next = mark(cover);
     if (!arriving) return;
     lastIndex = next;
@@ -314,6 +330,8 @@
     root.hidden = true;
   }
 
+  NF.onLayout(fitPortal);
+  document.fonts.ready.then(fitPortal);                            // measured again in the page's own face
   NF.screens.cover = { show, hide };
   NF.about = { open: present, refresh: () => { if (aboutOpen()) fillAbout(NF.view.bar.about.sheet); } };
 })();

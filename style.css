@@ -14,17 +14,17 @@
  * it, for this sheet and lab.css alike), never on a media query of their own; motion only under
  * (prefers-reduced-motion: no-preference); a hover only under (hover: hover).
  */
-@font-face { font-family: "Selawik"; src: url("fonts/selawk.woff2?v=a24ce99a1fbe") format("woff2");
+@font-face { font-family: "Selawik"; src: url("fonts/selawk.woff2?v=467f94f853a0") format("woff2");
             font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Selawik"; src: url("fonts/selawksb.woff2?v=a24ce99a1fbe") format("woff2");
+@font-face { font-family: "Selawik"; src: url("fonts/selawksb.woff2?v=467f94f853a0") format("woff2");
             font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Selawik"; src: url("fonts/selawkb.woff2?v=a24ce99a1fbe") format("woff2");
+@font-face { font-family: "Selawik"; src: url("fonts/selawkb.woff2?v=467f94f853a0") format("woff2");
             font-weight: 700; font-style: normal; font-display: swap; }
 /* the glyphs Selawik lacks (Greek, subscripts, the minus sign, arrows): DejaVu's, as the figure draws them, the
    subscripts lowered under the baseline (build.lower_subscripts); every address stamped ?v=BUILD by web/build.py */
-@font-face { font-family: "Lab Symbols"; src: url("fonts/symbols.ttf?v=a24ce99a1fbe") format("truetype");
+@font-face { font-family: "Lab Symbols"; src: url("fonts/symbols.ttf?v=467f94f853a0") format("truetype");
             font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Lab Symbols"; src: url("fonts/symbols-bold.ttf?v=a24ce99a1fbe") format("truetype");
+@font-face { font-family: "Lab Symbols"; src: url("fonts/symbols-bold.ttf?v=467f94f853a0") format("truetype");
             font-weight: 700; font-style: normal; font-display: swap; }
 
 :root {
@@ -185,7 +185,7 @@ body.busy { cursor: progress; }
              white-space: nowrap; visibility: hidden; opacity: 0; }
 .busy-note::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .busy-note.shown { visibility: visible; opacity: 1; }
-/* the language: PT | EN, a group of two options on a groove (the chosen one raised) */
+/* the language: PT | EN | ES, a group of three options on a groove (the chosen one raised) */
 .languages { flex: none; display: flex; gap: 2px; padding: 3px; border-radius: var(--radius-command); background: var(--groove); }
 .language-option { min-width: 38px; height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-field); background: transparent;
                    color: var(--muted); font-size: var(--fs-small); font-weight: 600; }
@@ -204,7 +204,7 @@ body.busy { cursor: progress; }
 }
 
 /* the bar on a phone: 44 x 44 px targets (the safe areas kept at its sides in landscape); the mark, the chapters by number
-   (the current one by its short name where the row holds it), the language. On the cover the name and PT | EN. */
+   (the current one by its short name where the row holds it), the language. On the cover the name and PT | EN | ES. */
 body[data-layout="phone"] .bar { gap: 0; padding: 0 4px; padding-left: max(4px, env(safe-area-inset-left));
                                  padding-right: max(4px, env(safe-area-inset-right)); }
 body[data-layout="phone"] .brand { min-width: 44px; height: 44px; justify-content: center; }
@@ -270,7 +270,12 @@ body[data-layout="phone"] .dialog-details summary { min-height: 44px; padding: 1
 .cover-scroll { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; }
 .cover-body { display: flex; flex-direction: column; gap: 32px; width: 100%; max-width: 1440px; min-height: 100%; margin: 0 auto;
               padding: 44px 48px 24px; }
-.cover-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 24px; }
+.cover-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 24px; }
+/* back to the portal of the courses: a line over the name, in the room the page already has there */
+.cover-portal { position: absolute; left: 0; bottom: calc(100% + 1px); display: flex; align-items: center; gap: 8px; height: 32px;
+                border-radius: var(--radius-field); color: var(--muted); font-size: var(--fs-narration); line-height: 1; text-decoration: none;
+                white-space: nowrap; }
+.cover-portal .icon { width: 18px; height: 18px; margin-left: -2px; transform: scaleX(-1); }
 .cover-name { color: var(--text); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
 .cover-name-rest { color: var(--muted); font-weight: 400; }
 .cover-purpose { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-purpose); line-height: 1.4; text-wrap: balance; }
@@ -312,6 +317,7 @@ body[data-layout="phone"] .dialog-details summary { min-height: 44px; padding: 1
 .drawing .answer { stroke: var(--accent); stroke-width: 17px; }
 .drawing .answer-hole { stroke: var(--theme-card); stroke-width: 11px; }
 @media (hover: hover) {
+  .cover-portal:hover { color: var(--text); }
   .cover-about:hover { background: var(--groove); color: var(--text); }
   .panel:hover { border-color: var(--panel-edge); background: var(--raised); }
   .panel:hover .panel-mark { color: var(--text); }
@@ -324,14 +330,18 @@ body[data-layout="phone"] .dialog-details summary { min-height: 44px; padding: 1
   body:not([data-layout="phone"]) .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* the cover on a phone: the languages and About over the name; the panels as rows, the words at the left, the drawing
+/* the cover on a phone: the way back to the portal (its arrow alone where the name does not fit whole, cover.js), the
+   languages and About over the name; the panels as rows, the words at the left, the drawing
    going out at the right; only the next step keeps its arrow */
 body[data-layout="phone"] .cover-body { gap: 20px; max-width: 672px; padding: 20px 16px;
                                         padding-top: max(20px, env(safe-area-inset-top)); padding-left: max(16px, env(safe-area-inset-left));
                                         padding-right: max(16px, env(safe-area-inset-right));
                                         padding-bottom: max(20px, env(safe-area-inset-bottom)); }
 body[data-layout="phone"] .cover-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-body[data-layout="phone"] .cover-tools { grid-row: 1; justify-self: end; }
+body[data-layout="phone"] .cover-tools { grid-area: 1 / 1; justify-self: end; }
+body[data-layout="phone"] .cover-portal { position: static; grid-area: 1 / 1; place-self: center start; height: 44px; }
+body[data-layout="phone"] .cover-portal.bare { width: 44px; }
+body[data-layout="phone"] .cover-portal.bare .cover-portal-text { display: none; }
 body[data-layout="phone"] .cover-tools .language-option { height: 44px; }
 body[data-layout="phone"] .cover-name { font-size: 30px; }
 body[data-layout="phone"] .cover-chapters { flex: none; max-height: none; }
@@ -410,6 +420,7 @@ body[data-layout="phone"] .about-link { padding: 12px 0; }
   .bar-button, .bar-about, .language-option, .quiet-button { transition: scale var(--motion-press) ease-out,
                                                               background-color var(--motion-hover) ease, color var(--motion-hover) ease; }
   .bar-button:active, .bar-about:active, .language-option:active, .quiet-button:active { scale: 0.96; }
+  .cover-portal { transition: color var(--motion-hover) ease; }
   .cover-about { transition: background-color var(--motion-hover) ease, color var(--motion-hover) ease; }
   .panel { transition: background-color var(--motion-hover) ease, border-color var(--motion-hover) ease, scale var(--motion-press) ease-out; }
   .panel:active { scale: 0.98; }
