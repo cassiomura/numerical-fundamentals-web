@@ -1,0 +1,61 @@
+<!doctype html>
+<!--
+  Numerical Fundamentals, the web version: the page (app.js) and the laboratory in Python (worker.js runs Pyodide).
+  Every text of this page comes from the catalogs (texts.json and cover.json before Python starts, the bridge's views
+  after); written by web/build.py into web/dist/. No inline script, style or handler: the Content-Security-Policy forbids them.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/ 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151C">
+<meta name="color-scheme" content="dark">
+<title>Numerical Fundamentals</title>
+<link rel="icon" href="icons/app.svg?v=a24ce99a1fbe" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/" crossorigin>
+<link rel="preload" href="texts.json?v=a24ce99a1fbe" as="fetch" crossorigin>
+<link rel="preload" href="cover.json?v=a24ce99a1fbe" as="fetch" crossorigin>
+<link rel="preload" href="fonts/selawk.woff2?v=a24ce99a1fbe" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="theme.css?v=a24ce99a1fbe">
+<link rel="stylesheet" href="style.css?v=a24ce99a1fbe">
+<link rel="stylesheet" href="lab.css?v=a24ce99a1fbe">
+<link rel="stylesheet" href="scene.css?v=a24ce99a1fbe">
+</head>
+<body data-build="a24ce99a1fbe" data-version="3.0.0">
+<div id="loading" class="loading waiting">
+  <div class="loading-card">
+    <img class="loading-mark" src="icons/mark.svg?v=a24ce99a1fbe" alt="" width="44" height="44">
+    <p class="loading-kicker" id="loading-kicker" hidden></p>
+    <h1 class="loading-title" id="loading-title"></h1>
+    <div class="loading-meter" aria-hidden="true">
+      <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+      <span class="loading-percent" id="loading-percent"></span>
+    </div>
+    <p class="loading-step" id="loading-step" aria-live="polite"></p>
+    <p class="loading-stage" id="loading-stage"></p>
+    <p class="loading-error" id="loading-error" role="alert" hidden></p>
+    <details class="dialog-details" id="loading-details" hidden><summary id="loading-details-name"></summary><pre id="loading-details-text"></pre></details>
+    <button class="quiet-button" id="loading-retry" type="button" hidden></button>
+  </div>
+</div>
+<div id="app" class="app" hidden>
+  <header class="bar" id="bar"></header>
+  <main class="screen" id="screen">
+    <section class="cover" id="cover" hidden></section>
+    <section class="chapter" id="chapter" hidden></section>
+  </main>
+</div>
+<div id="apart" class="apart" role="dialog" aria-modal="true" hidden></div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<dialog id="dialog" class="dialog"></dialog>
+<script src="app.js?v=a24ce99a1fbe" defer></script>
+<script src="drawings.js?v=a24ce99a1fbe" defer></script>
+<script src="cover.js?v=a24ce99a1fbe" defer></script>
+<script src="lab.js?v=a24ce99a1fbe" defer></script>
+<script src="code.js?v=a24ce99a1fbe" defer></script>
+<script src="scene.js?v=a24ce99a1fbe" defer></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+/* Written by web/build.py from fundamentals_ui/theme.py, fundamentals_ui/code.py, numerical_fundamentals/palette.py
+   and numerical_fundamentals/gui/style.py: never edit it. */
+:root {
+  --theme-accent: #63C7D2;
+  --theme-accent-hover: #8AD6DE;
+  --theme-aluminum: #307852;
+  --theme-aluminum-line: #399970;
+  --theme-aluminum-selected: #37996C;
+  --theme-amber: #EFC75B;
+  --theme-axis-x: #E59393;
+  --theme-axis-y: #8DC7AE;
+  --theme-axis-z: #8BB6E3;
+  --theme-block: #1A212B;
+  --theme-border: #303B49;
+  --theme-button-border: #3B4B5C;
+  --theme-card: #1D242D;
+  --theme-cause-band: #26241C;
+  --theme-cause-border: #4A4128;
+  --theme-check-border: #63768B;
+  --theme-deep: #10151C;
+  --theme-disabled: #788593;
+  --theme-field-border: #445469;
+  --theme-hover: #2C3B49;
+  --theme-matrix-negative: #F0A050;
+  --theme-matrix-negative-text: #F3C08E;
+  --theme-matrix-positive: #4CC3D1;
+  --theme-moment: #D3A3E8;
+  --theme-on-accent: #0E1418;
+  --theme-penalty: #F0A050;
+  --theme-pill: #36424F;
+  --theme-prose: #D5DDE6;
+  --theme-raised: #202833;
+  --theme-ready: #8DC7AE;
+  --theme-scene-edge: #7A9BB1;
+  --theme-scene-grid: #25303E;
+  --theme-scene-node: #B4CBD7;
+  --theme-secondary: #AAB8C8;
+  --theme-selected: #23424B;
+  --theme-steel: #2F5B7E;
+  --theme-steel-line: #4685AA;
+  --theme-steel-selected: #3485AA;
+  --theme-surface: #151B24;
+  --theme-text: #EDF2F7;
+  --theme-track: #222B35;
+  --theme-view-bottom: #10151C;
+  --theme-view-top: #1C2430;
+  --theme-view-undeformed: #8A98A8;
+  --palette-alert-tint: #362D1B;
+  --palette-background: #151B24;
+  --palette-blue: #58C4DD;
+  --palette-card: #1A212A;
+  --palette-dark-grey: #434A51;
+  --palette-gold: #F0AC5F;
+  --palette-green: #83C167;
+  --palette-grey: #8A939C;
+  --palette-hover: #28323C;
+  --palette-pill: #36424F;
+  --palette-pressed: #303B47;
+  --palette-purple: #9A72AC;
+  --palette-red: #FC6255;
+  --palette-slate: #C3CCD5;
+  --palette-teal: #5CD0B3;
+  --palette-track: #222B35;
+  --palette-white: #ECECEC;
+  --palette-yellow: #FFFF00;
+  --style-window: #10151C;
+  --style-surface: #151B24;
+  --style-raised: #202833;
+  --style-border: #303B49;
+  --style-text: #EDF2F7;
+  --style-prose: #D5DDE6;
+  --style-muted: #AAB8C8;
+  --style-disabled: #788593;
+  --style-heading: #EDF2F7;
+  --style-accent: #63C7D2;
+  --style-accent-hover: #8AD6DE;
+  --style-on-accent: #0E1418;
+  --style-highlight: #23424B;
+  --style-tooltip: #202833;
+  --style-tooltip-text: #EDF2F7;
+  --style-ok: #5CD0B3;
+  --style-warning: #F0AC5F;
+  --style-error: #FC6255;
+  --style-radius: 8px;
+  --style-button-radius: 6px;
+  --style-card: #1A212A;
+  --code-background: #1E1E1E;
+  --code-default: #D4D4D4;
+  --code-keyword: #569CD6;
+  --code-control: #C586C0;
+  --code-function: #DCDCAA;
+  --code-class: #4EC9B0;
+  --code-variable: #9CDCFE;
+  --code-number: #B5CEA8;
+  --code-string: #CE9178;
+  --code-comment: #6A9955;
+  --code-line: #2a3a40;
+  --size-close-code: 11pt;
+  --size-code-chip: 8pt;
+  --size-code-part: 11pt;
+  --size-code-source: 10pt;
+  --size-code-title: 12pt;
+  --weight-code-title: 600;
+  --size-lab-alert: 9pt;
+  --size-lab-caption: 8.5pt;
+  --size-lab-control-end: 9pt;
+  --size-lab-control-label: 9.5pt;
+  --size-lab-lead: 12.5pt;
+  --size-lab-link: 10pt;
+  --size-lab-scrub-label: 11.5pt;
+  --weight-lab-scrub-label: 600;
+  --size-lab-table: 9.5pt;
+  --size-lab-table-beside: 9pt;
+  --size-lab-title: 14pt;
+  --weight-lab-title: 700;
+  --size-lab-value: 11pt;
+  --size-lab-value-quiet: 9.5pt;
+  --size-metric-detail: 10pt;
+  --size-metric-detail-error: 11pt;
+  --weight-metric-detail-error: 600;
+  --size-metric-detail-ok: 11pt;
+  --weight-metric-detail-ok: 600;
+  --size-metric-title: 9pt;
+  --size-metric-value: 14pt;
+  --weight-metric-value: 600;
+  --size-metric-value-error: 18pt;
+  --weight-metric-value-error: 700;
+  --size-page-lead: 12pt;
+  --size-page-overline: 9pt;
+  --weight-page-overline: 600;
+  --size-page-title: 26pt;
+  --weight-page-title: 700;
+  --size-plot-action: 9.5pt;
+  --size-primary-action: 14pt;
+  --weight-primary-action: 700;
+  --size-segment: 9.5pt;
+  --size-tool-chip: 10.5pt;
+}
+.tok-default { color: var(--code-default); }
+.tok-keyword { color: var(--code-keyword); }
+.tok-control { color: var(--code-control); }
+.tok-function { color: var(--code-function); }
+.tok-class { color: var(--code-class); }
+.tok-variable { color: var(--code-variable); }
+.tok-number { color: var(--code-number); }
+.tok-string { color: var(--code-string); }
+.tok-comment { color: var(--code-comment); }
